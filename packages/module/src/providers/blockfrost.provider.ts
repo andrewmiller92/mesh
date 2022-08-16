@@ -47,10 +47,10 @@ export class BlockfrostProvider implements IFetcher, ISubmitter {
     }
   }
 
-  async fetchProtocolParameters(): Promise<Protocol> {
+  async fetchProtocolParameters(epoch = Number.NaN): Promise<Protocol> {
     try {
       const { data, status } = await this._axiosInstance.get(
-        'epochs/latest/parameters'
+        `epochs/${isNaN(epoch) ? 'latest' : epoch}/parameters`
       );
 
       if (status === 200)
