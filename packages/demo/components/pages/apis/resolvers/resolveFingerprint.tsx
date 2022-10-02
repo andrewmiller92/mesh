@@ -49,13 +49,21 @@ function Left(userinput, userinput2) {
 function Right(userinput, setUserinput, userinput2, setUserinput2) {
   const [loading, setLoading] = useState<boolean>(false);
   const [response, setResponse] = useState<null | any>(null);
+  const [responseError, setResponseError] = useState<null | any>(null);
 
   async function runDemo() {
     setLoading(true);
-    const policyId = userinput;
-    const assetName = userinput2;
-    const hash = resolveFingerprint(policyId, assetName);
-    setResponse(hash);
+    setResponse(null);
+    setResponseError(null);
+
+    try {
+      const policyId = userinput;
+      const assetName = userinput2;
+      const hash = resolveFingerprint(policyId, assetName);
+      setResponse(hash);
+    } catch (error) {
+      setResponseError(`${error}`);
+    }
     setLoading(false);
   }
 
@@ -80,6 +88,7 @@ function Right(userinput, setUserinput, userinput2, setUserinput2) {
           response={response}
         />
         <RunDemoResult response={response} />
+        <RunDemoResult response={responseError} label="Error" />
       </Card>
     </>
   );
