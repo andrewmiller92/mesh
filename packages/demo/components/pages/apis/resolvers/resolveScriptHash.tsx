@@ -29,11 +29,8 @@ function Left(userinput) {
     <>
       <p>
         Provide the Plutus script address, and <code>resolveScriptHash</code>{' '}
-        will return a script hash.
-      </p>
-      <p>
-        For example, we can get the address of the <code>always succeed</code>{' '}
-        smart contract.
+        will return a script hash. This script hash can be use for building
+        minting transaction with Plutus contract.
       </p>
       <Codeblock data={code} isJson={false} />
     </>
