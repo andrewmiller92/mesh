@@ -12,12 +12,6 @@ const ReactPage: NextPage = () => {
       thumbnail: '/react/rocket-gdc66999bf_640.png',
     },
     {
-      title: 'Starter Templates',
-      desc: 'Easiest way to kick start your project with one of our templates.',
-      link: '/react/starter-templates',
-      thumbnail: '/react/interior-design-g3564a671e_640.jpg',
-    },
-    {
       title: 'UI Components',
       desc: 'UI components to speed up your app development.',
       link: '/react/ui-components',
