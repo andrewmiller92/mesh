@@ -1,2 +1,2 @@
-export * from './ConnectWallet';
-export * from './PoweredByMesh';
+export * from './MeshBadge';
+export * from './SelectWallet';
