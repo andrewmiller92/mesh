@@ -1,2 +1,2 @@
 export * from './MeshBadge';
-export * from './SelectWallet';
+export * from './CardanoWallet';
