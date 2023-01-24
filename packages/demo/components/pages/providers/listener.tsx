@@ -6,6 +6,7 @@ import {
   onTxConfirmedLeft,
   onTxConfirmedRight,
 } from './listener/onTxConfirmed';
+import { onNextTxLeft, onNextTxRight } from './listener/onNextTx';
 import { useWallet } from '@meshsdk/react';
 
 export default function Listener({ listener, listenerName }) {

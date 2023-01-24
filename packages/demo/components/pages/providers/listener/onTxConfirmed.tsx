@@ -6,6 +6,7 @@ import Codeblock from '../../../ui/codeblock';
 import Input from '../../../ui/input';
 import { Transaction } from '@meshsdk/core';
 import { useWallet, CardanoWallet } from '@meshsdk/react';
+import { ArrowPathIcon, CheckIcon } from '@heroicons/react/24/solid';
 
 export function onTxConfirmedLeft({ listenerName, address, lovelace }) {
   let code1 = `const tx = new Transaction({ initiator: wallet });\n`;
@@ -98,17 +99,32 @@ export function onTxConfirmedRight({
         )}
 
         {txWaitingConfrim === false && (
+          <div className="flex items-center h-12 gap-x-2">
+            <ArrowPathIcon className="w-6 h-6 animate-spin" />
+            <span>Transaction pending confirmation</span>
+          </div>
+        )}
+        {txWaitingConfrim === true && (
+          <div className="flex items-center h-12 gap-x-2">
+            <CheckIcon className="w-6 h-6 text-green-500" />
+            <span>Transaction confirmed</span>
+          </div>
+        )}
+
+        {/* {txWaitingConfrim === false && (
           <RunDemoResult
             response="Transaction pending confirmation"
             label="Transaction status"
           />
         )}
+
         {txWaitingConfrim === true && (
           <RunDemoResult
             response="Transaction confirmed"
             label="Transaction status"
           />
-        )}
+        )} */}
+
         <RunDemoResult response={response} label="Transaction hash" />
         <RunDemoResult response={responseError} label="Error" />
       </Card>
