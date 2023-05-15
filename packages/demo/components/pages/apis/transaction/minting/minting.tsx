@@ -14,6 +14,7 @@ import { Transaction, ForgeScript, AssetMetadata } from '@meshsdk/core';
 import type { Mint } from '@meshsdk/core';
 import Textarea from '../../../../ui/textarea';
 import Link from 'next/link';
+import { resolveNativeScriptHash } from '@meshsdk/core';
 
 const defaultMetadata = {
   name: 'Mesh Token',
@@ -206,34 +207,6 @@ function Left({ userInput }) {
       <Codeblock data={codeSnippet2} isJson={false} />
       <p>Here is the full code:</p>
       <Codeblock data={codeSnippet} isJson={false} />
-      <p>
-        Additionally, you can define the forging script with{' '}
-        <code>NativeScript</code>. For example if you want to have a policy
-        locking script, you can do this:
-      </p>
-      <Codeblock data={codeSnippetNative} isJson={false} />
-      <p>
-        To get the <code>keyHash</code>, use the{' '}
-        <code>resolvePaymentKeyHash()</code>. To get the slot, use the{' '}
-        <code>resolveSlotNo()</code>. Check out{' '}
-        <Link href="/apis/resolvers">Resolvers</Link> on how to use these
-        functions.
-      </p>
-      <p>
-        Note: if you are using a policy locking script, you must define{' '}
-        <code>setTimeToExpire</code> before the expiry; otherwise, you will
-        catch the <code>ScriptWitnessNotValidatingUTXOW</code> error. See{' '}
-        <Link href="/apis/transaction#setTimeLimit">
-          Transaction - setTimeLimit
-        </Link>
-        .
-      </p>
-      <p>
-        Note: If you were expecting a particular Policy ID but received an
-        entirely different one, try switching the order of the objects inside
-        the <code>scripts</code> as the order of the objects matters and must
-        match the order used before.
-      </p>
     </>
   );
 }
