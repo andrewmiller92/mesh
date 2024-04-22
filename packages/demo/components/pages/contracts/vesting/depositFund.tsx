@@ -67,7 +67,7 @@ function Right() {
 
       const asset: Asset = {
         unit: 'lovelace',
-        quantity: '4000000',
+        quantity: '8000000',
       };
 
       const lockUntilTimeStamp = new Date();
