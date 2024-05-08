@@ -36,7 +36,7 @@ export default function Hero() {
           </div>
         </h2>
         <p className="mb-8 font-light text-gray-500 sm:text-xl dark:text-gray-400">
-          Create a giftcard with native tokens
+          Create a giftcard with native tokens.
         </p>
         <p>
           Giftcard contract allows users to create a transactions to lock assets
