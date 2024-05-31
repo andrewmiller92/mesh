@@ -1,6 +1,7 @@
 import { ArrowsRightLeftIcon } from '@heroicons/react/24/solid';
 import Codeblock from '../../../ui/codeblock';
 import Link from 'next/link';
+import MintMeshToken from '../../../common/mintMeshToken';
 
 export default function Hero() {
   let code = ``;
@@ -70,6 +71,11 @@ export default function Hero() {
             </Link>
             .
           </p>
+          <p>
+            You may need to mint some Mesh Token to interact with this demo.
+            Connect your wallet and click the button below to mint a Mesh Token.
+          </p>
+          <MintMeshToken />
         </div>
       </div>
     </>
