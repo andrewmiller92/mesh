@@ -9,6 +9,7 @@ import { Asset } from '@meshsdk/core';
 import useLocalStorage from '../../../../hooks/useLocalStorage';
 import Link from 'next/link';
 import { getContract } from './common';
+import { assetAsset } from '../../../../configs/demo';
 
 export default function EscrowDeposit() {
   return (
@@ -31,8 +32,8 @@ function Left() {
         <code>initiateEscrow()</code>).
       </p>
       <p>
-        <code>recipientDeposit()</code> deposit funds into the
-        escrow. The function accepts the following parameters:
+        <code>recipientDeposit()</code> deposit funds into the escrow. The
+        function accepts the following parameters:
       </p>
       <ul>
         <li>
@@ -74,7 +75,7 @@ function Right() {
 
       const depositAmount: Asset[] = [
         {
-          unit: '64af286e2ad0df4de2e7de15f8ff5b3d27faecf4ab2757056d860a424d657368546f6b656e',
+          unit: assetAsset,
           quantity: '1',
         },
       ];
@@ -94,7 +95,7 @@ function Right() {
   let code = ``;
   code += `const depositAmount: Asset[] = [\n`;
   code += `  {\n`;
-  code += `    unit: '64af286e2ad0df4de2e7de15f8ff5b3d27faecf4ab2757056d860a424d657368546f6b656e',\n`;
+  code += `    unit: assetAsset,\n`;
   code += `    quantity: '1',\n`;
   code += `  },\n`;
   code += `];\n`;
@@ -109,8 +110,7 @@ function Right() {
     <Card>
       <p>
         Connect with wallet B to deposit assets. This demo will deposit 1 Mesh
-        Token (you can mint it{' '}
-        <Link href="/apis/transaction/minting">here</Link>).
+        Token (scroll to the intro section to mint one).
       </p>
       <Codeblock data={code} isJson={false} />
       {connected ? (
@@ -122,7 +122,7 @@ function Right() {
             }
             disabled={loading || userLocalStorage === undefined}
           >
-            Deposit Fund
+            Deposit
           </Button>
           <RunDemoResult response={response} />
         </>
