@@ -4,30 +4,57 @@ Mesh is an open-source library designed to make building dApps accessible. Wheth
 
 Explore the features on [Mesh Playground](https://meshjs.dev/).
 
-## Guides and documentations
+## What's inside?
 
-- [Starter Templates](https://meshjs.dev/starter-templates)
-- [Guides](https://meshjs.dev/guides)
-- [Install Mesh into existing project](https://meshjs.dev/migration-manual-installation)
-- [App Wallet (Building transactions on applications)](https://meshjs.dev/apis/appwallet)
-- [Browser Wallet (CIP30 wallets intergration)](https://meshjs.dev/apis/browserwallet)
-- [Transaction - Building, minting, burning, smart contracts, stake pool and more](https://meshjs.dev/apis/transaction)
-- [React Components](https://meshjs.dev/react)
-- [Service Providers](https://meshjs.dev/providers)
-- [Resolvers](https://meshjs.dev/apis/resolvers)
+This Turborepo includes the following packages/apps:
 
-## Why use Mesh
+### Packages
 
-- Start a new project with one of out [Starter Templates](https://meshjs.dev/starter-templates) with CLI command
-- Always up to date - Vasil-ready, developed promptly as the network updates so your app always works
-- Simple to use - Check out our [guides](https://meshjs.dev/guides) - you'll get started in less than 10 mins!
-- Adopts best practices - implements various CIPs and package is well build (no hacking and tweaking needed to get it to work)
-- Thoroughly tested - Mesh is used by both developers and learners, and is being built by developers with solid software engineering backgrounds
-- Integrates with Cardano projects - Koios, Blockfrost, ADA Handle (and more), you can pick and choose freely what you want to use for your app
-- Well documented - we focus on documentation so you can use it with ease, and our [Playground](https://meshjs.dev/) is built so you can see how it works
+- `@meshsdk/common`: Contains constants, types and interfaces used across the SDK and different serialization libraries
+- `@meshsdk/contracts`: A collection of smart contracts and its transactions - [meshjs.dev/smart-contracts](https://meshjs.dev/smart-contracts)
+- `@meshsdk/core`: Exports all the functionalities including wallets, transactions, and providers
+- `@meshsdk/core-csl`: Types and utilities functions between Mesh and [cardano-serialization-lib](https://github.com/Emurgo/cardano-serialization-lib)
+- `@meshsdk/core-cst`: Types and utilities functions between Mesh and [cardano-js-sdk](https://github.com/input-output-hk/cardano-js-sdk)
+- `@meshsdk/provider`: Blockchain data providers - [meshjs.dev/providers](https://meshjs.dev/providers)
+- `@meshsdk/react`: React component library - [meshjs.dev/react](https://meshjs.dev/react)
+- `@meshsdk/transaction`: Transactions - [meshjs.dev/apis/transaction](https://meshjs.dev/apis/transaction)
+- `@meshsdk/wallet`: Wallets - [meshjs.dev/apis/wallets](https://meshjs.dev/apis/wallets)
 
-## How can you contribute?
+### Apps
 
-- [Support us](https://meshjs.dev/about/support-us)
-- Build something - try Mesh by implementing your Web 3.0 project (recommended [starter guide](https://meshjs.dev/guides/nextjs))
-- Inform others - Tell others about Mesh, and star the [Github repo](https://github.com/MeshJS/mesh) :star:
+- `apps/docs`: Mesh technical docs - [docs.meshjs.dev](https://docs.meshjs.dev/)
+- `apps/playground`: Mesh homepage - [meshjs.dev](https://meshjs.dev/)
+
+## Getting Started
+
+### Usage
+
+To use Mesh in your project, run the following command to install the core package:
+
+```
+npm install @meshsdk/core
+```
+
+### Install
+
+To install all dependencies, run the following command:
+
+```
+npm install
+```
+
+### Build
+
+To build all apps and packages, run the following command:
+
+```
+npm run build
+```
+
+### Develop
+
+To develop all apps and packages, run the following command:
+
+```
+npm run dev
+```
