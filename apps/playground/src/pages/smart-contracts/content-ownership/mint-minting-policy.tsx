@@ -30,14 +30,11 @@ function Right() {
   const [userInput, setUserInput] = useState<string>("10000000");
 
   async function runDemo() {
-    console.log(33232);
-
     const contract = getContract(wallet);
     const { tx, paramUtxo } = await contract.mintOneTimeMintingPolicy();
     const signedTx = await wallet.signTx(tx);
     const txHash = await wallet.submitTx(signedTx);
-    console.log(1, "txHash", txHash);
-    console.log(2, "paramUtxo", paramUtxo, JSON.stringify(paramUtxo));
+    console.log(2, "paramUtxo", JSON.stringify(paramUtxo));
     return txHash;
   }
 
