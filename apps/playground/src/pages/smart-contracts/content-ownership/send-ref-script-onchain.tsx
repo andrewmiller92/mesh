@@ -32,8 +32,9 @@ function Right() {
   async function runDemo() {
     const contract = getContract(wallet);
     // "OracleNFT" | "OracleValidator" | "ContentRegistry" | "ContentRefToken" | "OwnershipRegistry" | "OwnershipRefToken"
-    const tx = await contract.sendRefScriptOnchain("ContentRegistry");
+    const tx = await contract.sendRefScriptOnchain("OracleValidator");
     const signedTx = await wallet.signTx(tx);
+    console.log('signedTx', signedTx)
     const txHash = await wallet.submitTx(signedTx);
     return txHash;
   }
