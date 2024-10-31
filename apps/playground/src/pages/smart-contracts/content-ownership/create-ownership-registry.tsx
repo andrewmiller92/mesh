@@ -71,14 +71,14 @@ function Right() {
       JSON.parse(paramUtxo) as { outputIndex: number; txHash: string },
       refScriptUtxos,
     );
-    const tx = await contract.createContentRegistry();
+    const tx = await contract.createOwnershipRegistry();
     const signedTx = await wallet.signTx(tx);
     const txHash = await wallet.submitTx(signedTx);
     return txHash;
   }
 
   let code = ``;
-  code += `const tx = await contract.createContentRegistry();\n`;
+  code += `const tx = await contract.createOwnershipRegistry();\n`;
   code += `const signedTx = await wallet.signTx(tx);\n`;
   code += `const txHash = await wallet.submitTx(signedTx);\n`;
 
