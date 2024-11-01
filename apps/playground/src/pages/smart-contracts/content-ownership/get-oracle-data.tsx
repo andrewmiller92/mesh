@@ -33,7 +33,8 @@ function Left() {
   return (
     <>
       <p>
-        Getting the oracle data is essential to fetch the current NFT index.
+        Getting the oracle data is essential to fetch the current state of the
+        registry.
       </p>
       <p>
         To facilitate this process, you must provide the <code>paramUtxo</code>{" "}
@@ -100,7 +101,7 @@ function Right() {
   return (
     <LiveCodeDemo
       title="Get Oracle Data"
-      subtitle="Fetch the current oracle data to get the current NFT index and other information"
+      subtitle="Fetch the current oracle data"
       runCodeFunction={runDemo}
       code={code}
       disabled={!connected}
