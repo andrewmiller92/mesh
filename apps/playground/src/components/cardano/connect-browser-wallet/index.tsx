@@ -1,10 +1,12 @@
 import { CardanoWallet, useWalletList } from "@meshsdk/react";
 
-import { getProvider } from "./mesh-wallet";
+import { getProvider } from "../mesh-wallet";
+import { checkIfMetamaskInstalled } from "./metamask";
 
 export default function ConnectBrowserWallet() {
   const wallets = useWalletList();
   const hasAvailableWallets = wallets.length > 0;
+
   return (
     <>
       {hasAvailableWallets ? (
@@ -23,7 +25,6 @@ export function CommonCardanoWallet() {
     <CardanoWallet
       label={"Connect a Wallet"}
       extensions={[95]}
-      metamask={{ network: "preprod" }}
       cardanoPeerConnect={{
         dAppInfo: {
           name: "Mesh SDK",
@@ -42,6 +43,12 @@ export function CommonCardanoWallet() {
         networkId: 0,
         provider: provider,
       }}
+      // webauthn={{
+      //   networkId: 0,
+      //   provider: provider,
+      //   url: "http://localhost:8080",
+      // }}
+      injectFn={async () => await checkIfMetamaskInstalled("preprod")}
     />
   );
 }
